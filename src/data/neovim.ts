@@ -1,0 +1,268 @@
+import { nvim, references, type Reference, type Workflow } from './types.ts';
+
+const tool = 'Neovim';
+const core = nvim + 'lua/james/keymaps.lua';
+const plugins = nvim + 'lua/james/plugins/';
+const readme = nvim + 'README.md';
+const editor = 'Editor';
+
+const file = references(tool, core, 'Normal', 'File buffer', [
+  ['file-save', 'Space bw', 'Save the current file'],
+  ['file-quit', 'Space qq', 'Quit the current window'],
+  ['file-save-quit', 'Space qw', 'Save and quit'],
+]);
+const windows = references(tool, core, 'Normal', editor, [
+  ['window-vertical', 'Space wv', 'Split vertically'],
+  ['window-horizontal', 'Space ws', 'Split horizontally'],
+  ['window-close', 'Space wc', 'Close the current split'],
+  ['tab-prev', 'Space wp', 'Switch to the previous tab'],
+  ['tab-next', 'Space wn', 'Switch to the next tab'],
+]);
+const buffers = references(tool, plugins + 'snacks.lua', 'Normal', editor, [
+  ['buffer-close', 'Space bd', 'Close the buffer and keep its windows'],
+]);
+const reload = references(tool, nvim + 'lua/james/reload.lua', 'Normal', editor, [
+  ['reload-current', 'Space br', 'Check the current file for external changes'],
+  ['reload-all', 'Space bR', 'Check loaded files for external changes'],
+]);
+const tree = [
+  ...references(tool, plugins + 'fileTree.lua', 'Normal', editor, [
+    ['tree-toggle', 'Space ee', 'Toggle the file tree'],
+    ['tree-focus', 'Space ef', 'Attempt to save silently and focus the file tree'],
+    ['tree-open-tab', 't', 'Open the node in a new tab', 'nvim-tree'],
+  ]),
+  ...references(tool, readme + ' and nvim-tree default mappings', 'Normal', 'nvim-tree', [
+    ['tree-open', 'Enter', 'Open the selected node'],
+    ['tree-help', 'g?', 'Show the active tree bindings'],
+  ]),
+];
+const marks = references(tool, plugins + 'harpoon.lua', 'Normal', editor, [
+  ['mark-add', 'Space ha', 'Mark the current file'],
+  ['mark-menu', 'Space hm', 'Toggle the Harpoon menu'],
+  ['mark-jump', 'Space 1–9', 'Jump to a numbered mark'],
+]);
+const pickers = references(tool, plugins + 'snacks.lua', 'Normal', editor, [
+  ['find-file', 'Space ff', 'Find files'],
+  ['find-text', 'Space fg', 'Search text across files'],
+  ['find-buffers', 'Space fb', 'Find open buffers'],
+  ['find-help', 'Space fh', 'Search help pages'],
+  ['find-tracked', 'Ctrl-p', 'Find tracked Git files', 'Git repository'],
+  ['find-lines', 'Space fs', 'Search the current file'],
+  ['find-symbols', 'Space fd', 'Find document symbols', 'LSP buffer'],
+  ['find-workspace-symbols', 'Space fw', 'Find workspace symbols', 'LSP workspace'],
+  ['find-jumps', 'Space fj', 'Find previous locations'],
+  ['find-resume', 'Space fr', 'Resume the last picker'],
+  ['find-undo', 'Space fu', 'Browse buffer undo history'],
+  ['find-keymaps', 'Space fk', 'Search keymaps'],
+  ['find-commands', 'Space fc', 'Search commands'],
+  ['find-recent', 'Space fR', 'Browse recent files'],
+  ['find-word', 'Space pws', 'Search for the word under the cursor'],
+  ['find-query', 'Space ps', 'Search for entered text'],
+  ['find-cancel', 'Esc', 'Cancel the picker', 'Picker list in Normal mode or picker input in Normal or Insert mode'],
+  ['prompt-cancel', 'Esc', 'Cancel the prompt', 'Snacks input in Normal or Insert mode'],
+]);
+const dashboard = references(tool, plugins + 'snacks.lua', 'Normal', 'Snacks dashboard', [
+  ['dashboard-find', 'f', 'Find files'],
+  ['dashboard-grep', 'g', 'Search text across files'],
+  ['dashboard-recent', 'r', 'Browse recent files'],
+  ['dashboard-projects', 'p', 'Browse recent projects'],
+  ['dashboard-status', 's', 'Browse Git status', 'Dashboard in a Git repository'],
+  ['dashboard-lazygit', 'l', 'Open LazyGit', 'Dashboard in a Git repository with LazyGit installed'],
+  ['dashboard-plan', 'P', 'Open the project PLAN.md', 'Dashboard when PLAN.md is readable'],
+  ['dashboard-config', 'c', 'Browse the Neovim configuration'],
+  ['dashboard-quit', 'q', 'Quit Neovim'],
+]);
+const syntax = [
+  ...references(tool, core, 'Normal', editor, [
+    ['context-prev', '[c', 'Jump to the syntax context or the previous diff change', 'Tree-sitter buffer or native diff window'],
+    ['search-clear', 'Esc', 'Clear search highlighting'],
+  ]),
+  ...references(tool, core, 'Visual', 'Visual selection', [
+    ['indent-left', '<', 'Indent left and reselect'],
+    ['indent-right', '>', 'Indent right and reselect'],
+  ]),
+  ...references(tool, readme + ' · Manual smoke checks', 'Normal', 'Foldable buffer', [
+    ['fold-close', 'zM', 'Close all folds'],
+    ['fold-open', 'zR', 'Open all folds'],
+  ]),
+];
+const completion = [
+  ...references(tool, core, 'Insert', 'Editing a buffer', [
+    ['insert-exit', 'jj', 'Return to Normal mode'],
+    ['insert-tab', 'Ctrl-f', 'Send Tab'],
+    ['insert-backtab', 'Ctrl-b', 'Send Shift-Tab'],
+  ]),
+  ...references(tool, plugins + 'lsp.lua', 'Insert', 'nvim-cmp', [
+    ['complete-open', 'Ctrl-Space', 'Open the completion menu'],
+    ['complete-confirm', 'Ctrl-y', 'Accept the selected item or first result'],
+    ['complete-cancel', 'jk', 'Cancel visible completion and stay in Insert mode'],
+  ]),
+  ...references(tool, plugins + 'lsp.lua', 'Insert / Select', 'Completion menu, snippet, or delimiter', [
+    ['complete-next', 'Tab', 'Select the next result, expand or jump forward in a snippet, or tab out'],
+    ['complete-prev', 'Shift-Tab', 'Select the previous result, jump back in a snippet, or tab back'],
+  ]),
+  ...references(tool, plugins + 'autopairs.lua', 'Insert', 'Editing between a configured pair', [
+    ['pair-expand', 'Enter', 'Expand a brace pair onto separate lines'],
+  ]),
+];
+const lsp = [
+  ...references(tool, plugins + 'snacks.lua', 'Normal', 'LSP buffer', [
+    ['lsp-definition', 'gd', 'Go to definition'],
+    ['lsp-references', 'gr', 'Find references'],
+    ['lsp-implementations', 'gi', 'Find implementations'],
+    ['lsp-type', 'gt', 'Go to type definition'],
+    ['lsp-file-rename', 'Space cR', 'Rename the file with LSP support'],
+    ['lsp-next-word', 'Space cn', 'Jump to the next highlighted reference'],
+    ['lsp-prev-word', 'Space cp', 'Jump to the previous highlighted reference'],
+    ['diagnostics-toggle', 'Space ud', 'Toggle diagnostics globally', editor],
+  ]),
+  ...references(tool, core, 'Normal', 'LSP-attached buffer', [
+    ['lsp-hover', 'K', 'Open hover documentation', 'LSP buffer when the key is available'],
+    ['lsp-rename', 'Space cr', 'Rename the current symbol'],
+    ['lsp-action', 'Space ca', 'Choose a code action'],
+    ['diagnostics-prev', '[d', 'Jump to the previous diagnostic and show its message'],
+    ['diagnostics-next', ']d', 'Jump to the next diagnostic and show its message'],
+  ]),
+  ...references(tool, plugins + 'noice.lua', 'Normal / Insert / Select', 'Visible LSP documentation', [
+    ['lsp-doc-down', 'PageDown', 'Scroll documentation down'],
+    ['lsp-doc-up', 'PageUp', 'Scroll documentation up'],
+  ]),
+];
+const format = [
+  ...references(tool, plugins + 'conform.lua', 'Normal', 'Modifiable file buffer with an available formatter or LSP fallback', [
+    ['format-file', 'Space cf', 'Format the current buffer'],
+  ]),
+  ...references(tool, plugins + 'snacks.lua', 'Normal', editor, [
+    ['format-toggle', 'Space uf', 'Toggle format-on-save for the session'],
+  ]),
+  ...references(tool, readme + ' · Formatting and linting', 'Command line', 'Editor', [
+    ['format-info', ':ConformInfo', 'Inspect formatter availability and the log'],
+  ], 'command'),
+];
+const tooling = [
+  ...references(tool, core, 'Normal', 'CMake project with a matching build target', [
+    ['cpp-build', 'Space cb', 'Build and run the C++ project'],
+  ]),
+  ...references(tool, nvim + 'lua/james/commands.lua', 'Command line', 'Empty directory matching the project name', [
+    ['cpp-create', ':CppProj <name>', 'Scaffold a C++20 project'],
+  ], 'command'),
+  ...references(tool, readme + ' · Environment setup', 'Command line', editor, [
+    ['tool-lazy', ':Lazy', 'Inspect plugins and loaded revisions'],
+    ['tool-mason', ':Mason', 'Inspect managed language tools'],
+    ['tool-mason-install', ':MasonInstall <package>', 'Install a managed tool'],
+    ['tool-lsp', ':lsp', 'Inspect attached language servers'],
+    ['tool-parser', ':TSUpdate', 'Update installed Tree-sitter parsers'],
+    ['tool-health', ':checkhealth lazy mason vim.lsp vim.provider nvim-treesitter snacks noice which-key', 'Inspect plugin and provider health'],
+    ['tool-nmap', ':verbose nmap <Space>cf', 'Inspect the active Normal mode format mapping'],
+    ['tool-imap', ':verbose imap <Tab>', 'Inspect the active Insert mode Tab mapping'],
+    ['flutter-devices', ':FlutterDevices', 'Choose a Flutter device', 'Flutter project with Flutter Tools'],
+    ['flutter-run', ':FlutterRun', 'Run the Flutter application', 'Flutter project with Flutter Tools'],
+    ['flutter-reload', ':FlutterReload', 'Hot reload the running app', 'Active Flutter run session'],
+  ], 'command'),
+];
+const messages = [
+  ...references(tool, plugins + 'noice.lua', 'Normal', editor, [
+    ['noice-last', 'Space nl', 'Show the last editor message'],
+    ['noice-all', 'Space na', 'Show all editor messages'],
+  ]),
+  ...references(tool, plugins + 'snacks.lua', 'Normal', editor, [
+    ['notifications-dismiss', 'Space nd', 'Dismiss visible Snacks notifications'],
+  ]),
+  ...references(tool, readme + ' · Keybindings and Commands and checks', 'Normal', editor, [
+    ['command-open', ':', 'Open the command line'],
+    ['command-search-down', '/', 'Search forward'],
+    ['command-search-up', '?', 'Search backward'],
+    ['message-close', 'q', 'Close a message window', 'Noice message window'],
+  ]),
+  ...references(tool, readme + ' · Mapping modes', 'Command line', 'Noice command line', [
+    ['command-complete', 'Tab', 'Complete the command'],
+    ['command-history', 'Up / Down', 'Navigate command history'],
+    ['command-cancel', 'Esc', 'Cancel and return to editing'],
+  ]),
+  ...references(tool, readme + ' · Commands and checks', 'Command line', editor, [
+    ['message-history', ':messages', 'Inspect native editor output'],
+    ['noice-history', ':Noice history', 'Inspect Noice history'],
+  ], 'command'),
+];
+const shells = [
+  ...references(tool, nvim + 'lua/james/plugins/snacks.lua and lua/james/snacks_workflows.lua', 'Normal / Terminal', 'Editor or Snacks project shell', [
+    ['shell-split', 'Space ts', 'Toggle the bottom-split project shell'],
+  ]),
+  ...references(tool, plugins + 'snacks.lua', 'Normal', editor, [
+    ['shell-stop', 'Space tk', 'Choose a project shell to terminate with confirmation'],
+    ['scratch-open', 'Space sn', 'Open Markdown project notes'],
+    ['scratch-list', 'Space ss', 'Browse saved scratch buffers'],
+    ['scratch-hide', 'q', 'Hide the scratch note', 'Snacks scratch buffer'],
+  ]),
+  ...references(tool, readme + ' · Terminal navigation', 'Terminal', 'Snacks project shell', [
+    ['shell-normal', 'Esc Esc / Ctrl-\\ Ctrl-n', 'Return to Normal mode'],
+  ]),
+  ...references(tool, readme + ' · Terminal navigation', 'Normal', 'Snacks project shell', [
+    ['shell-hide', 'q', 'Hide the shell and keep it running'],
+  ]),
+  ...references(tool, nvim + 'lua/james/snacks_workflows.lua', 'Command line', 'Project', [
+    ['scratch-command', ':Scratch', 'Open Markdown project notes'],
+    ['scratch-list-command', ':ScratchList', 'Browse saved scratch buffers'],
+  ], 'command'),
+];
+const discovery = [
+  ...references(tool, plugins + 'which_key.lua', 'Normal', editor, [
+    ['which-buffer', 'Space ?', 'Show buffer-local mappings'],
+    ['which-leader', 'Space, then pause', 'Show the available leader shortcuts'],
+  ]),
+];
+
+const ids = (entries: readonly Reference[]) => entries.map(({ id }) => id);
+export const neovimReferences = [
+  ...file, ...windows, ...buffers, ...reload, ...tree, ...marks, ...pickers, ...dashboard, ...syntax,
+  ...completion, ...lsp, ...format, ...tooling, ...messages, ...shells, ...discovery,
+];
+
+export const neovimWorkflows: Workflow[] = [
+  {
+    id: 'files-and-windows', title: 'Files, windows, and tabs', tool,
+    description: 'Save and reload files, move between splits, and open files from the tree.',
+    sections: [
+      { title: 'Save and close', entries: [...ids(file), ...ids(buffers)] },
+      { title: 'Arrange windows and tabs', entries: [...ids(windows), 'window-left', 'window-right'] },
+      { title: 'Browse the file tree', entries: ids(tree) },
+      { title: 'Check for external edits', entries: [...ids(reload), 'notifications-history', 'git-status', 'git-diff', 'review-focus-tree', 'review-refresh'] },
+    ],
+  },
+  {
+    id: 'find-and-navigate', title: 'Find and navigate', tool,
+    description: 'Find files, browse symbols and history, and revisit marked files.',
+    sections: [
+      { title: 'Find with Snacks', entries: ids(pickers) },
+      { title: 'Open from the dashboard', entries: ids(dashboard) },
+      { title: 'Mark files with Harpoon', entries: ids(marks) },
+      { title: 'Discover mappings', entries: ids(discovery) },
+    ],
+  },
+  {
+    id: 'edit-and-complete', title: 'Edit and complete', tool,
+    description: 'Use insert completion, snippets, formatting, and syntax navigation.',
+    sections: [
+      { title: 'Completion and Insert mode', entries: ids(completion) },
+      { title: 'Indent, fold, and clear search', entries: ids(syntax) },
+      { title: 'Format source files', entries: [...ids(format), 'file-save', 'notifications-history'] },
+    ],
+  },
+  {
+    id: 'language-tools', title: 'Language tools', tool,
+    description: 'Navigate code, inspect diagnostics, and run project tooling.',
+    sections: [
+      { title: 'LSP navigation and actions', entries: ids(lsp).filter((id) => !id.startsWith('diagnostics-')) },
+      { title: 'Inspect diagnostics', entries: ['diagnostics-buffer', 'diagnostics-all', 'diagnostics-prev', 'diagnostics-next', 'diagnostics-toggle'] },
+      { title: 'Inspect and run project tools', entries: [...ids(tooling), 'project-test'] },
+    ],
+  },
+  {
+    id: 'messages-shells-and-notes', title: 'Messages, shells, and notes', tool,
+    description: 'Use the command line, review notifications, and manage project shells and notes.',
+    sections: [
+      { title: 'Command line and messages', entries: [...ids(messages), 'notifications-history'] },
+      { title: 'Project shells and scratch notes', entries: ['shell-float', ...ids(shells), 'project-test'] },
+    ],
+  },
+];
