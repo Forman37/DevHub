@@ -58,3 +58,7 @@ Bash's checked-in shell files had no explicit keyboard bindings or aliases to pu
 - Coverage includes explicit local bindings, commands used by the documented workflows, and verified inherited bindings needed by those workflows. Bundled keyboard presets can change between versions. The Zellij preset version is recorded with its entries.
 - The catalog is a snapshot. Update the source reference and recheck the relevant mode and context when the configuration changes. A fuller catalog of stock Vim, terminal, and shell defaults, and workflows outside the dotfiles, remain open scope questions.
 - Maintain the catalog as checked-in content. Search, favorites, interactive checklists, and automatic synchronization remain separate potential milestones.
+
+## Phase 5 Markdown workspace
+
+The dotfiles `MARKDOWN_PLAN.md` tracks the cross-tool milestones. DevHub adds a separate `/markdown` workspace with a localhost API for library browsing, document creation, explicit editing, and search. It delegates template creation to the dotfiles `md-doc` command and keeps its workflow catalog bundled. See [README.md](README.md#markdown-workspace) for the opt-in paths and operation.

@@ -6,6 +6,8 @@ import type { PathsForPages, GetConfigResponse, SearchCodecsForPages } from 'wak
 // prettier-ignore
 import type { getConfig as File_Index_getConfig } from './pages/index';
 // prettier-ignore
+import type { getConfig as File_Markdown_getConfig } from './pages/markdown';
+// prettier-ignore
 import type { getConfig as File_WorkflowsSlug_getConfig } from './pages/workflows/[slug]';
 // prettier-ignore
 import type { getConfig as File_Layout_getConfig } from './pages/_layout';
@@ -13,6 +15,7 @@ import type { getConfig as File_Layout_getConfig } from './pages/_layout';
 // prettier-ignore
 type Page =
 | ({ path: '/' } & GetConfigResponse<typeof File_Index_getConfig>)
+| ({ path: '/markdown' } & GetConfigResponse<typeof File_Markdown_getConfig>)
 | ({ path: '/workflows/[slug]' } & GetConfigResponse<typeof File_WorkflowsSlug_getConfig>);
 
 // prettier-ignore

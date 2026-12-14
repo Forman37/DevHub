@@ -56,11 +56,11 @@ Follow Waku's recommended project conventions. Do not force architectural patter
 
 My existing dotfiles repository is located at:
 
-`~/dev/dotfiles/`
+`~/dotfiles/`
 
 My Neovim configuration is located at:
 
-`~/dev/dotfiles/nvim/.config/nvim/`
+`~/dotfiles/nvim/.config/nvim/`
 
 The dotfiles repository is the source of truth for my actual development environment.
 

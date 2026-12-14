@@ -23,6 +23,9 @@ export function WorkflowNav({ guides }: WorkflowNavProps) {
         <li>
           <Link to="/" aria-current={path === '/' ? 'page' : undefined}>All workflows</Link>
         </li>
+        <li>
+          <a href="/markdown" aria-current={path === '/markdown' ? 'page' : undefined}>Markdown</a>
+        </li>
       </ul>
     </nav>
   );
