@@ -1,6 +1,6 @@
 # DevHub
 
-DevHub is a local reference for the shortcuts and commands used in your development workflows. The top tabs guide you through coding with Codex, reviewing AI edits, testing and debugging, and iterating on Flutter. Under **All workflows**, open a tool reference to see its actions, keys, and the modes or views where they apply.
+DevHub is a local reference for the shortcuts and commands used in your development workflows. The top tabs guide you through coding with Codex, reviewing AI edits, testing and debugging, and iterating on Flutter. Use **Commit & Push** to create a local commit, review its files, and push from LazyGit. Under **All workflows**, open a tool reference to see its actions, keys, and the modes or views where they apply.
 
 ## Run locally
 

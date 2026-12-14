@@ -25,6 +25,21 @@ const reload = references(tool, nvim + 'lua/james/reload.lua', 'Normal', editor,
   ['reload-current', 'Space br', 'Check the current file for external changes'],
   ['reload-all', 'Space bR', 'Check loaded files for external changes'],
 ]);
+const fileLocations = [
+  ...references(tool, core, 'Normal', 'File buffer', [
+    ['copy-file-line', 'Space ay', 'Copy the absolute path and cursor line as path:line'],
+  ]),
+  ...references(tool, core, 'Visual', 'Character, line, or block selection in a file', [
+    ['copy-file-range', 'Space ay', 'Copy the absolute path and selected lines as path:start-end'],
+  ]),
+  ...references(tool, readme + ' · Keybindings', 'Normal', editor, [
+    ['jump-file-line', 'gF', 'Open the file path under the cursor at the referenced line or start of the range'],
+    ['jump-back', 'Ctrl-o', 'Return to the previous location in the jump list'],
+  ]),
+  ...references(tool, plugins + 'which_key.lua', 'Normal', editor, [
+    ['which-file-line', 'g, then pause', 'Find Go to file and line in Which-key'],
+  ]),
+];
 const tree = [
   ...references(tool, plugins + 'fileTree.lua', 'Normal', editor, [
     ['tree-toggle', 'Space ee', 'Toggle the file tree'],
@@ -214,7 +229,7 @@ const discovery = [
 
 const ids = (entries: readonly Reference[]) => entries.map(({ id }) => id);
 export const neovimReferences = [
-  ...file, ...windows, ...buffers, ...reload, ...tree, ...marks, ...pickers, ...dashboard, ...syntax,
+  ...file, ...windows, ...buffers, ...reload, ...fileLocations, ...tree, ...marks, ...pickers, ...dashboard, ...syntax,
   ...completion, ...lsp, ...format, ...tooling, ...messages, ...shells, ...discovery,
 ];
 
@@ -235,6 +250,7 @@ export const neovimWorkflows: Workflow[] = [
     sections: [
       { title: 'Find with Snacks', entries: ids(pickers) },
       { title: 'Open from the dashboard', entries: ids(dashboard) },
+      { title: 'Share and follow file locations', entries: ids(fileLocations) },
       { title: 'Mark files with Harpoon', entries: ids(marks) },
       { title: 'Discover mappings', entries: ids(discovery) },
     ],

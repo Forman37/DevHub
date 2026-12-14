@@ -10,11 +10,11 @@
 
 ### Application
 
-The top navigation links to four step-by-step workflows. **All workflows** opens the 13 tool references. Each guide and reference has a prerendered page with one semantic table. The shared layout provides visible focus, a skip link, system fonts, and a OneDark-inspired palette. See [routes](src/pages), [the table component](src/components/workflow-table.tsx), and [styles](src/styles.css).
+The top navigation links to five step-by-step workflows. **Commit & Push** covers local commits in Codex or LazyGit, reviewing committed files, and publishing from LazyGit. **All workflows** opens the 13 tool references. Each guide and reference has a prerendered page with one semantic table. The shared layout provides visible focus, a skip link, system fonts, and a OneDark-inspired palette. See [routes](src/pages), [the table component](src/components/workflow-table.tsx), and [styles](src/styles.css).
 
 ### Content and source of truth
 
-The [catalog](src/data/catalog.ts) contains 344 distinct references and renders 423 table rows across the guides and tool references. Stable IDs let multiple workflows reuse the same reference. Entries record their source and capture global, mode-specific, and buffer- or view-specific behavior as applicable.
+The [catalog](src/data/catalog.ts) contains 362 distinct references and renders 447 table rows across the guides and tool references. Stable IDs let multiple workflows reuse the same reference. Entries record their source and capture global, mode-specific, and buffer- or view-specific behavior as applicable.
 
 The audited source was the local `~/dotfiles/` working tree at base revision `fc3bf85`, including its existing Neovim documentation and keymap edits. The alternate path `~/dev/dotfiles/` recorded in `AGENTS.md` was absent during the audit. Neovim's README and PLAN guided the workflow inventory. Configuration and the Zellij preset were used to check the mappings where available.
 
@@ -43,7 +43,7 @@ The [standard workflow guides](src/data/workflow-guides.ts) follow the configure
 | Ghostty | Close a terminal surface | The explicit keybind in `ghostty/.config/ghostty/config` |
 | Zsh | Files and Git commands | All eight explicit aliases in `zsh/.zshrc` |
 
-Bash's checked-in shell files had no explicit keyboard bindings or aliases to publish. Zellij's local Normal-mode `p` selects the previous tab. The catalog records how to enter Pane mode via Resize mode, where the preset's `p` binding is available. Which-key's reserved `Space a` prefix has no action to publish.
+Bash's checked-in shell files had no explicit keyboard bindings or aliases to publish. Zellij's local Normal-mode `p` selects the previous tab. The catalog records how to enter Pane mode via Resize mode, where the preset's `p` binding is available. The Neovim reference and AI Coding workflow document copying a file location in Normal or Visual mode and following it from a Markdown note.
 
 ## Verification
 

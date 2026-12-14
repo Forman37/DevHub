@@ -1,6 +1,7 @@
 import { nvim, references, type Workflow } from './types.ts';
 
 const tool = 'Neovim';
+const lazygitDefaults = 'LazyGit 0.62.1 default configuration and upstream keybindings';
 
 export const reviewReferences = [
   ...references(tool, nvim + 'lua/james/plugins/snacks.lua', 'Normal', 'Repository of the active file', [
@@ -62,6 +63,27 @@ export const reviewReferences = [
   ...references(tool, nvim + 'lua/james/plugins/codediff.lua', 'Command line', 'Editor', [
     ['codediff-command', ':CodeDiff', 'Open CodeDiff'],
   ], 'command'),
+  ...references('Codex', 'git-codex-skill/.agents/skills/commit/SKILL.md', 'Prompt', 'Project with the commit skill installed', [
+    ['codex-local-commit', '$commit', 'Create a local commit with a generated message'],
+  ], 'command'),
+  ...references('LazyGit', lazygitDefaults, 'Navigation', 'LazyGit', [
+    ['lazygit-focus-files', '2', 'Focus the Files panel'],
+    ['lazygit-focus-commits', '4', 'Focus the Commits panel'],
+    ['lazygit-select-item', 'j / k', 'Select the next or previous commit or file', 'Commits or Commit files panel'],
+    ['lazygit-view-commit-files', 'Enter', 'Open the selected commit’s changed files', 'Commits panel'],
+    ['lazygit-focus-commit-diff', 'Enter', 'Focus the selected file’s patch', 'File selected in the Commit files panel'],
+    ['lazygit-back-to-commits', 'Esc', 'Return to the Commits panel', 'Commit files panel'],
+    ['lazygit-focus-branches', '3', 'Focus the Branches panel'],
+  ]),
+  ...references('LazyGit', lazygitDefaults, 'Commit', 'Files panel', [
+    ['lazygit-stage-file', 'Space', 'Toggle staging for the selected file'],
+    ['lazygit-commit-staged', 'c', 'Open the commit message editor'],
+    ['lazygit-confirm-commit', 'Enter', 'Create the commit with the typed message', 'Commit summary field'],
+  ]),
+  ...references('LazyGit', lazygitDefaults, 'Push', 'Local branches panel', [
+    ['lazygit-push-branch', 'P', 'Push the checked-out branch'],
+    ['lazygit-confirm-push', 'Enter', 'Confirm the destination or push if prompted', 'Push or upstream confirmation prompt'],
+  ]),
 ];
 
 export const gitReview: Workflow = {

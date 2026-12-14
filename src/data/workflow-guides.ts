@@ -14,8 +14,13 @@ export const workflowGuides: readonly WorkflowGuide[] = [
       },
       {
         title: 'Give Codex the task',
-        instruction: 'Save your open edits. In the Codex pane, describe the change, the files or behavior in scope, and the check that should pass. Point Codex to the project plan if it applies.',
-        entries: ['dashboard-plan', 'file-save', 'git-status'],
+        instruction: 'Save your edits and describe the change and the check that should pass. Copy the current line or a Visual selection as a file reference, then paste it into Codex. Point Codex to the project plan if it applies.',
+        entries: ['dashboard-plan', 'file-save', 'git-status', 'copy-file-line', 'copy-file-range'],
+      },
+      {
+        title: 'Follow file references from Codex',
+        instruction: 'In a Markdown note, put the cursor on the file path of a reference such as path:12-17. Jump to line 12, then return to the note when you are done.',
+        entries: ['which-file-line', 'jump-file-line', 'jump-back'],
       },
       {
         title: 'Pick up the edits in Neovim',
@@ -51,9 +56,32 @@ export const workflowGuides: readonly WorkflowGuide[] = [
         entries: ['diagnostics-buffer', 'diagnostics-all', 'project-test', 'notifications-history'],
       },
       {
-        title: 'Stage and review the commit',
-        instruction: 'In the editing buffer, preview each hunk before toggling its staged state. Review the staged diff, then open LazyGit to commit when that diff matches what you intend to ship.',
+        title: 'Commit locally and push when ready',
+        instruction: 'Preview and stage individual hunks in the editing buffer, then commit those hunks in LazyGit. If all reviewed additions and edits belong in one commit, use $commit in Codex to generate the message and create the local commit. Review the commit and push it from LazyGit when ready.',
         entries: ['hunk-next', 'hunk-preview', 'hunk-stage', 'hunk-stage-lines', 'git-staged', 'git-lazygit'],
+      },
+    ],
+  },
+  {
+    id: 'commit-and-push',
+    tab: 'Commit & Push',
+    title: 'Commit, review, and push',
+    description: 'Create a local commit, inspect its files in LazyGit, and push when ready.',
+    sections: [
+      {
+        title: 'Create the local commit',
+        instruction: 'Run $commit in Codex when the reviewed changes belong together. For a manual commit, open LazyGit, stage the files you want, then type and confirm the commit message.',
+        entries: ['codex-local-commit', 'git-lazygit', 'lazygit-focus-files', 'lazygit-stage-file', 'lazygit-commit-staged', 'lazygit-confirm-commit'],
+      },
+      {
+        title: 'Review the committed files',
+        instruction: 'Open Commits and select the hash you just created. Open its file list and move through the files to read each patch. Review any other unpushed commits on the branch before publishing.',
+        entries: ['lazygit-focus-commits', 'lazygit-select-item', 'lazygit-view-commit-files', 'lazygit-focus-commit-diff'],
+      },
+      {
+        title: 'Push from LazyGit',
+        instruction: 'Return from the file list and open Local branches to check the current branch and its upstream. Push with capital P. If LazyGit asks where to publish the branch, verify the destination before confirming.',
+        entries: ['lazygit-back-to-commits', 'lazygit-focus-branches', 'lazygit-push-branch', 'lazygit-confirm-push'],
       },
     ],
   },
