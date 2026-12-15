@@ -18,6 +18,11 @@ const windows = references(tool, core, 'Normal', editor, [
   ['tab-prev', 'Space wp', 'Switch to the previous tab'],
   ['tab-next', 'Space wn', 'Switch to the next tab'],
 ]);
+const centering = references(tool, core, 'Normal', editor, [
+  ['window-center', 'Space wz', 'Center the current window on the cursor'],
+  ['scroll-down-center', 'Ctrl-d', 'Scroll down and center the current window on the cursor'],
+  ['scroll-up-center', 'Ctrl-u', 'Scroll up and center the current window on the cursor'],
+]);
 const buffers = references(tool, plugins + 'snacks.lua', 'Normal', editor, [
   ['buffer-close', 'Space bd', 'Close the buffer and keep its windows'],
 ]);
@@ -221,6 +226,9 @@ const shells = [
   ], 'command'),
 ];
 const markdown = [
+  ...references(tool, plugins + 'conform.lua', 'Normal', 'Markdown buffer', [
+    ['markdown-format', 'Space mf', 'Use Prettier to wrap prose at a 120-column target and indent wrapped list items. Wide tables and unbreakable content may exceed the target'],
+  ]),
   ...references(tool, plugins + 'markdown.lua', 'Normal', 'Markdown buffer', [
     ['markdown-preview', 'Space md', 'Toggle Markview’s live preview on the right while editing Markdown in the source buffer'],
     ['markdown-table-toggle', 'Space mt', 'Toggle vim-table-mode for the current Markdown buffer'],
@@ -244,7 +252,7 @@ const discovery = [
 
 const ids = (entries: readonly Reference[]) => entries.map(({ id }) => id);
 export const neovimReferences = [
-  ...file, ...windows, ...buffers, ...reload, ...fileLocations, ...tree, ...marks, ...pickers, ...dashboard, ...syntax,
+  ...file, ...windows, ...centering, ...buffers, ...reload, ...fileLocations, ...tree, ...marks, ...pickers, ...dashboard, ...syntax,
   ...completion, ...lsp, ...format, ...tooling, ...messages, ...shells, ...markdown, ...discovery,
 ];
 
@@ -255,6 +263,7 @@ export const neovimWorkflows: Workflow[] = [
     sections: [
       { title: 'Save and close', entries: [...ids(file), ...ids(buffers)] },
       { title: 'Arrange windows and tabs', entries: [...ids(windows), 'window-left', 'window-right'] },
+      { title: 'Scroll and center the view', entries: ids(centering) },
       { title: 'Browse the file tree', entries: ids(tree) },
       { title: 'Check for external edits', entries: [...ids(reload), 'notifications-history', 'git-status', 'git-diff', 'review-focus-tree', 'review-refresh'] },
     ],
