@@ -220,6 +220,21 @@ const shells = [
     ['scratch-list-command', ':ScratchList', 'Browse saved scratch buffers'],
   ], 'command'),
 ];
+const markdown = [
+  ...references(tool, plugins + 'markdown.lua', 'Normal', 'Markdown buffer', [
+    ['markdown-preview', 'Space md', 'Toggle Markview’s live preview on the right while editing Markdown in the source buffer'],
+    ['markdown-table-toggle', 'Space mt', 'Toggle vim-table-mode for the current Markdown buffer'],
+    ['markdown-table-realign', 'Space ma', 'Realign the table under the cursor, even with automatic alignment off'],
+  ]),
+  ...references(tool, plugins + 'markdown.lua', 'Insert', 'Markdown buffer with table mode on', [
+    ['markdown-table-pipe', '|', 'Insert a pipe and align the table. Type two pipes on a line below the header to add its separator'],
+  ]),
+  ...references(tool, plugins + 'markdown.lua', 'Command line', 'Markdown buffer', [
+    ['markdown-preview-command', ':Markview splitToggle', 'Open or close the rendered Markdown split'],
+    ['markdown-table-toggle-command', ':TableModeToggle', 'Toggle automatic table alignment in the current buffer'],
+    ['markdown-table-realign-command', ':TableModeRealign', 'Realign the current Markdown table'],
+  ], 'command'),
+];
 const discovery = [
   ...references(tool, plugins + 'which_key.lua', 'Normal', editor, [
     ['which-buffer', 'Space ?', 'Show buffer-local mappings'],
@@ -230,7 +245,7 @@ const discovery = [
 const ids = (entries: readonly Reference[]) => entries.map(({ id }) => id);
 export const neovimReferences = [
   ...file, ...windows, ...buffers, ...reload, ...fileLocations, ...tree, ...marks, ...pickers, ...dashboard, ...syntax,
-  ...completion, ...lsp, ...format, ...tooling, ...messages, ...shells, ...discovery,
+  ...completion, ...lsp, ...format, ...tooling, ...messages, ...shells, ...markdown, ...discovery,
 ];
 
 export const neovimWorkflows: Workflow[] = [
@@ -275,10 +290,11 @@ export const neovimWorkflows: Workflow[] = [
   },
   {
     id: 'messages-shells-and-notes', title: 'Messages, shells, and notes', tool,
-    description: 'Use the command line, review notifications, and manage project shells and notes.',
+    description: 'Use the command line, review notifications, manage project shells and notes, and edit Markdown.',
     sections: [
       { title: 'Command line and messages', entries: [...ids(messages), 'notifications-history'] },
       { title: 'Project shells and scratch notes', entries: ['shell-float', ...ids(shells), 'project-test'] },
+      { title: 'Markdown editing', entries: ids(markdown) },
     ],
   },
 ];

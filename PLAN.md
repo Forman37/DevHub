@@ -14,7 +14,7 @@ The top navigation links to five step-by-step workflows. **Commit & Push** cover
 
 ### Content and source of truth
 
-The [catalog](src/data/catalog.ts) contains 362 distinct references and renders 447 table rows across the guides and tool references. Stable IDs let multiple workflows reuse the same reference. Entries record their source and capture global, mode-specific, and buffer- or view-specific behavior as applicable.
+The [catalog](src/data/catalog.ts) contains 369 distinct references and renders 454 table rows across the guides and tool references. Stable IDs let multiple workflows reuse the same reference. Entries record their source and capture global, mode-specific, and buffer- or view-specific behavior as applicable.
 
 The audited source was the local `~/dotfiles/` working tree at base revision `fc3bf85`, including its existing Neovim documentation and keymap edits. The alternate path `~/dev/dotfiles/` recorded in `AGENTS.md` was absent during the audit. Neovim's README and PLAN guided the workflow inventory. Configuration and the Zellij preset were used to check the mappings where available.
 
@@ -62,3 +62,5 @@ Bash's checked-in shell files had no explicit keyboard bindings or aliases to pu
 ## Phase 5 Markdown workspace
 
 The dotfiles `MARKDOWN_PLAN.md` tracks the cross-tool milestones. DevHub adds a separate `/markdown` workspace with a localhost API for library browsing, document creation, explicit editing, and search. It delegates template creation to the dotfiles `md-doc` command and keeps its workflow catalog bundled. See [README.md](README.md#markdown-workspace) for the opt-in paths and operation.
+
+The existing **Messages, shells, and notes** reference includes Markview split preview and vim-table-mode alignment. The Markdown setup guide points to the new shortcuts. Runtime verification of the Neovim plugins and DevHub pages is pending.

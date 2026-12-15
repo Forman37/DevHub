@@ -88,6 +88,7 @@ Open the localhost URL printed in the terminal and choose **Markdown**. Select *
 ### 4. Add Neovim or Codex if you use them
 
 - **Neovim.** If your Neovim config is already installed from these dotfiles, restart Neovim and run `:MarkdownTemplates`. On a fresh setup, preview `stow --simulate --verbose --target="$HOME" nvim` from `~/dotfiles`. If the preview looks right, run `stow --target="$HOME" nvim` and start Neovim.
+  Run `:Lazy install` if the Markdown plugins are missing. In a Markdown file, use `Space md` for the Markview split preview, `Space mt` to toggle automatic table alignment, and `Space ma` to realign an existing table. In DevHub, see **Messages, shells, and notes** under **All workflows** for the commands.
 - **Codex.** From `~/dotfiles`, run the commands below. After checking the previews for conflicts, apply the links. Start a new Codex session and invoke `$fill-markdown-template`.
 
 ```sh
