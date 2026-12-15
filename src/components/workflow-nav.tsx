@@ -12,6 +12,9 @@ export function WorkflowNav({ guides }: WorkflowNavProps) {
   return (
     <nav className="workflow-nav" aria-label="Workflows">
       <ul>
+        <li>
+          <Link to="/" aria-current={path === '/' ? 'page' : undefined}>All workflows</Link>
+        </li>
         {guides.map(({ id, label }) => {
           const href = `/workflows/${id}` as const;
           return (
@@ -20,9 +23,6 @@ export function WorkflowNav({ guides }: WorkflowNavProps) {
             </li>
           );
         })}
-        <li>
-          <Link to="/" aria-current={path === '/' ? 'page' : undefined}>All workflows</Link>
-        </li>
         <li>
           <a href="/markdown" aria-current={path === '/markdown' ? 'page' : undefined}>Markdown</a>
         </li>

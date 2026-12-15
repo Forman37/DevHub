@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { getReference, referenceEntries, workflowPages } from '../src/data/catalog.ts';
+import { gitAliasesSection } from '../src/data/terminal.ts';
 import { workflowGuides } from '../src/data/workflow-guides.ts';
 
 test('catalog has unique route and reference IDs with complete provenance', () => {
@@ -21,7 +22,7 @@ test('catalog has unique route and reference IDs with complete provenance', () =
 });
 
 test('workflow rows resolve to published references and every reference is used', () => {
-  const published = new Set();
+  const published = new Set(gitAliasesSection.entries.map((id) => getReference(id).id));
   for (const workflow of workflowPages) {
     const displayed = new Set();
     for (const section of workflow.sections) {

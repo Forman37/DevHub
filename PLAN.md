@@ -3,18 +3,18 @@
 ## Requirements
 
 - Build a personal cheat sheet for the development workflows used in the local environment.
-- Provide one table per workflow with the action, keys or command, and the relevant mode or context.
+- Provide one expandable row per workflow section, with a table showing the action, keys or command, and relevant mode or context.
 - Bundle the published reference for offline use on localhost, including when the dotfiles checkout is unavailable.
 
 ## Current State
 
 ### Application
 
-The top navigation links to five step-by-step workflows. **Commit & Push** covers local commits in Codex or LazyGit, reviewing committed files, and publishing from LazyGit. **All workflows** opens the 13 tool references. Each guide and reference has a prerendered page with one semantic table. The shared layout provides visible focus, a skip link, system fonts, and a OneDark-inspired palette. See [routes](src/pages), [the table component](src/components/workflow-table.tsx), and [styles](src/styles.css).
+The top navigation links to five step-by-step workflows. **Commit & Push** covers local commits in Codex or LazyGit, reviewing committed files, and publishing from LazyGit. **All workflows** opens the 13 tool references and includes an expandable **Git aliases** row below Zellij. Each guide and reference has a prerendered page with full-width section titles that start collapsed. Select a title to see its table and any guide instructions. The shared layout provides visible focus, a skip link, system fonts, and a OneDark-inspired palette. See [routes](src/pages), [the table component](src/components/workflow-table.tsx), and [styles](src/styles.css).
 
 ### Content and source of truth
 
-The [catalog](src/data/catalog.ts) contains 369 distinct references and renders 454 table rows across the guides and tool references. Stable IDs let multiple workflows reuse the same reference. Entries record their source and capture global, mode-specific, and buffer- or view-specific behavior as applicable.
+The [catalog](src/data/catalog.ts) contains 378 distinct references and renders 454 table rows across the guides and tool references. The home page also lists the nine aliases from `git-tools/.config/git/dotfiles-aliases.conf` and reuses the five Git-related Zsh aliases. Stable IDs let multiple workflows reuse the same reference. Entries record their source and capture global, mode-specific, and buffer- or view-specific behavior as applicable.
 
 The audited source was the local `~/dotfiles/` working tree at base revision `fc3bf85`, including its existing Neovim documentation and keymap edits. The alternate path `~/dev/dotfiles/` recorded in `AGENTS.md` was absent during the audit. Neovim's README and PLAN guided the workflow inventory. Configuration and the Zellij preset were used to check the mappings where available.
 

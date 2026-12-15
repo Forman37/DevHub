@@ -1,6 +1,6 @@
 import { Link } from 'waku';
 import type { PageProps } from 'waku/router';
-import { WorkflowTable } from '../../components/workflow-table';
+import { WorkflowSections } from '../../components/workflow-table';
 import { workflowPages } from '../../data/catalog';
 
 export default function WorkflowPage({ slug }: PageProps<'/workflows/[slug]'>) {
@@ -21,7 +21,7 @@ export default function WorkflowPage({ slug }: PageProps<'/workflows/[slug]'>) {
         <h1>{workflow.title}</h1>
         <p>{workflow.description}</p>
       </header>
-      <WorkflowTable workflow={workflow} />
+      <WorkflowSections workflow={workflow} />
     </>
   );
 }

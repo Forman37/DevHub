@@ -1,4 +1,4 @@
-export type Tool = 'Neovim' | 'Zellij' | 'tmux' | 'Ghostty' | 'Zsh' | 'Codex' | 'LazyGit';
+export type Tool = 'Neovim' | 'Zellij' | 'tmux' | 'Ghostty' | 'Zsh' | 'Git' | 'Codex' | 'LazyGit';
 
 export type Reference = {
   id: string;

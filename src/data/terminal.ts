@@ -49,7 +49,24 @@ const shellGit = references('Zsh', 'zsh/.zshrc', 'Shell', 'Interactive Zsh in a 
   ['zsh-gcm', 'gcm "<message>"', 'Commit with a message'],
   ['zsh-gpsh', 'gpsh', 'Push commits'],
 ], 'command');
-export const terminalReferences = [...tmuxKeys, ...tmuxCopy, ...ghostty, ...shellFiles, ...shellGit];
+const gitAliases = references('Git', 'git-tools/.config/git/dotfiles-aliases.conf', 'Git alias', 'Git repository', [
+  ['git-alias-st', 'git st', 'Show Git status'],
+  ['git-alias-d', 'git d', 'Show unstaged changes'],
+  ['git-alias-co', 'git co <branch>', 'Check out a branch'],
+  ['git-alias-ci', 'git ci', 'Commit staged changes'],
+  ['git-alias-ca', 'git ca', 'Stage tracked changes and commit'],
+  ['git-alias-ps', 'git ps', 'Push the current branch to the same branch on origin'],
+  ['git-alias-pl', 'git pl', 'Pull the matching branch from origin into the current branch'],
+  ['git-alias-br', 'git br', 'List local branches'],
+  ['git-alias-ba', 'git ba', 'List local and remote-tracking branches'],
+], 'command');
+
+export const gitAliasesSection = {
+  title: 'Git aliases',
+  entries: [...gitAliases, ...shellGit].map(({ id }) => id),
+};
+
+export const terminalReferences = [...tmuxKeys, ...tmuxCopy, ...ghostty, ...shellFiles, ...shellGit, ...gitAliases];
 
 export const terminalWorkflows: Workflow[] = [
   {
