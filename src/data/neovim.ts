@@ -182,6 +182,7 @@ const tooling = [
 ];
 const messages = [
   ...references(tool, plugins + 'noice.lua', 'Normal', editor, [
+    ['noice-open-history', 'Space nn', 'Open session message history newest first, or show a Snacks notice if empty'],
     ['noice-last', 'Space nl', 'Show the last editor message'],
     ['noice-all', 'Space na', 'Show all editor messages'],
   ]),
@@ -201,7 +202,59 @@ const messages = [
   ]),
   ...references(tool, readme + ' · Commands and checks', 'Command line', editor, [
     ['message-history', ':messages', 'Inspect native editor output'],
-    ['noice-history', ':Noice history', 'Inspect Noice history'],
+    ['noice-history', ':Noice history', 'Inspect session message history newest first'],
+  ], 'command'),
+];
+const codexServer = [
+  ...references(tool, core, 'Normal', editor, [
+    ['codex-start', 'Space as', 'Start the Codex App Server'],
+    ['codex-status', 'Space ai', 'Show the Codex App Server status in Noice'],
+    ['codex-stop', 'Space aq', 'Stop the Codex App Server'],
+  ]),
+  ...references(tool, nvim + 'lua/james/codex.lua', 'Command line', editor, [
+    ['codex-start-command', ':CodexStart', 'Start the Codex App Server'],
+    ['codex-status-command', ':CodexStatus', 'Show the Codex App Server status in Noice'],
+    ['codex-stop-command', ':CodexStop', 'Stop the Codex App Server'],
+  ], 'command'),
+];
+const codexConversation = references(tool, core, 'Normal', editor, [
+  ['codex-ask', 'Space aa', 'Ask a read-only question'],
+  ['codex-edit', 'Space ae', 'Give Codex a workspace editing task'],
+  ['codex-chat', 'Space ac', 'Show or hide the read-only chat split'],
+  ['codex-interrupt', 'Space ax', 'Interrupt the active turn and keep the partial reply'],
+  ['codex-new', 'Space an', 'Choose a model or the configured default for a fresh conversation'],
+  ['codex-history', 'Space ah', 'Browse and resume saved conversations for the current directory'],
+  ['codex-model', 'Space am', 'Choose the model for the next turn'],
+  ['codex-cycle-model', 'Space aM', 'Cycle to the next model for the next turn'],
+]);
+const codexComposer = [
+  ...references(tool, nvim + 'lua/james/codex_chat.lua', 'Insert / Normal', 'Codex composer', [
+    ['codex-send', 'Enter / Ctrl-S', 'Send the prompt'],
+    ['codex-cancel', 'Ctrl-C', 'Cancel the draft'],
+  ]),
+  ...references(tool, nvim + 'lua/james/codex_chat.lua', 'Insert', 'Codex composer', [
+    ['codex-newline', 'Shift-Enter', 'Insert a newline'],
+    ['codex-space', 'Shift-Space', 'Insert a space'],
+    ['codex-normal', 'Esc', 'Switch to Normal mode to navigate the draft'],
+  ]),
+  ...references(tool, readme + ' · Codex App Server', 'Normal', 'Codex composer', [
+    ['codex-scroll-draft', 'j / k or gj / gk', 'Move by line or wrapped screen row'],
+    ['codex-close-draft', 'q', 'Cancel the draft'],
+  ]),
+];
+const codexWorkspace = [
+  ...references(tool, core, 'Normal', editor, [
+    ['codex-open-plan', 'Space aP', 'Open the current project PLAN.md'],
+    ['codex-open-agents', 'Space ag', 'Open the nearest AGENTS.md within the Git root'],
+    ['codex-approvals', 'Space ap', 'Review pending Codex approvals'],
+  ]),
+  ...references(tool, readme + ' · Codex App Server', 'Picker', 'Codex approval picker', [
+    ['codex-approval-select', 'Up / Down', 'Select Allow once or Deny when available'],
+    ['codex-approval-confirm', 'Enter', 'Confirm the selected decision'],
+    ['codex-approval-close', 'Esc', 'Close the picker and leave the decision pending'],
+  ]),
+  ...references(tool, nvim + 'lua/james/codex_plan.lua', 'Prompt', 'Workspace with a saved PLAN.md', [
+    ['codex-plan-phase', 'Implement 1.1', 'Select and implement the requested plan section from an editing turn'],
   ], 'command'),
 ];
 const shells = [
@@ -254,9 +307,20 @@ const ids = (entries: readonly Reference[]) => entries.map(({ id }) => id);
 export const neovimReferences = [
   ...file, ...windows, ...centering, ...buffers, ...reload, ...fileLocations, ...tree, ...marks, ...pickers, ...dashboard, ...syntax,
   ...completion, ...lsp, ...format, ...tooling, ...messages, ...shells, ...markdown, ...discovery,
+  ...codexServer, ...codexConversation, ...codexComposer, ...codexWorkspace,
 ];
 
 export const neovimWorkflows: Workflow[] = [
+  {
+    id: 'codex-in-neovim', title: 'Codex in Neovim', tool,
+    description: 'Run the App Server, compose prompts, manage models and history, and review workspace edits.',
+    sections: [
+      { title: 'Server and messages', entries: [...ids(codexServer), 'noice-open-history', 'noice-history', 'message-history', 'notifications-history'] },
+      { title: 'Conversations, models, and history', entries: ids(codexConversation) },
+      { title: 'Compose a prompt', entries: ids(codexComposer) },
+      { title: 'Plans, approvals, and Git review', entries: [...ids(codexWorkspace), 'copy-file-line', 'copy-file-range', 'review-open'] },
+    ],
+  },
   {
     id: 'files-and-windows', title: 'Files, windows, and tabs', tool,
     description: 'Save and reload files, move between splits, and open files from the tree.',

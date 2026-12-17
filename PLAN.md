@@ -10,11 +10,11 @@
 
 ### Application
 
-The top navigation links to five step-by-step workflows. **Commit & Push** covers local commits in Codex or LazyGit, reviewing committed files, and publishing from LazyGit. **All workflows** opens the 13 tool references and includes an expandable **Git aliases** row below Zellij. Each guide and reference has a prerendered page with full-width section titles that start collapsed. Select a title to see its table and any guide instructions. The shared layout provides visible focus, a skip link, system fonts, and a OneDark-inspired palette. See [routes](src/pages), [the table component](src/components/workflow-table.tsx), and [styles](src/styles.css).
+The top navigation links to five step-by-step workflows. **Commit & Push** covers local commits in Codex or LazyGit, reviewing committed files, and publishing from LazyGit. **All workflows** opens the tool references and includes an expandable **Git aliases** row below Zellij. Each guide and reference has a prerendered page with full-width section titles that start collapsed. Select a title to see its table and any guide instructions. The shared layout provides visible focus, a skip link, system fonts, and a OneDark-inspired palette. See [routes](src/pages), [the table component](src/components/workflow-table.tsx), and [styles](src/styles.css).
 
 ### Content and source of truth
 
-The [catalog](src/data/catalog.ts) contains 378 distinct references and renders 454 table rows across the guides and tool references. The home page also lists the nine aliases from `git-tools/.config/git/dotfiles-aliases.conf` and reuses the five Git-related Zsh aliases. Stable IDs let multiple workflows reuse the same reference. Entries record their source and capture global, mode-specific, and buffer- or view-specific behavior as applicable.
+The [catalog](src/data/catalog.ts) provides reusable reference entries across the guides and tool references. The home page also lists the nine aliases from `git-tools/.config/git/dotfiles-aliases.conf` and reuses the five Git-related Zsh aliases. Stable IDs let multiple workflows reuse the same reference. Entries record their source and capture global, mode-specific, and buffer- or view-specific behavior as applicable.
 
 The audited source was the local `~/dotfiles/` working tree at base revision `fc3bf85`, including its existing Neovim documentation and keymap edits. The alternate path `~/dev/dotfiles/` recorded in `AGENTS.md` was absent during the audit. Neovim's README and PLAN guided the workflow inventory. Configuration and the Zellij preset were used to check the mappings where available.
 
@@ -31,13 +31,13 @@ The existing Waku, React, TypeScript, and Tailwind stack serves the index and ta
 | 3. Complete workflow coverage | Implemented and verified in the production handler | All 13 table routes return the expected document, link from the index, and render their catalog rows in order. Live browser checks remain pending. |
 | 4. Add standard workflow tabs | Implemented and verified in the production handler | The shared header shows AI Coding, AI Git Review, Test & Debug, and Flutter. The guides render ordered instructions and reuse the verified keys and commands with their tool and mode. |
 
-The [standard workflow guides](src/data/workflow-guides.ts) follow the configured Zellij layout, Neovim Git review, project check, and Flutter Tools commands. Each guide provides a starting sequence for those tools.
+The [standard workflow guides](src/data/workflow-guides.ts) cover the Neovim Codex App Server, the configured Zellij layout, Git review, project checks, and Flutter Tools commands. Each guide provides a starting sequence for those tools.
 
 ## Workflow Inventory
 
 | Tool | Published workflows | Audited inputs |
 | --- | --- | --- |
-| Neovim | Git review, files and windows, finding and navigating, editing and completion, language tools, messages and project shells | `init.lua`, `lua/james/keymaps.lua`, `reload.lua`, `commands.lua`, `snacks_workflows.lua`, relevant plugin configuration, and the local README |
+| Neovim | Codex App Server, Git review, files and windows, finding and navigating, editing and completion, language tools, messages and project shells | `init.lua`, `lua/james/keymaps.lua`, `codex*.lua`, `reload.lua`, `commands.lua`, `snacks_workflows.lua`, relevant plugin configuration, and the local README |
 | Zellij | Tabs and panes, sessions and modes, scrollback and search | `config.kdl`, `layouts/catalog.kdl`, and the installed Zellij 0.46.1 keyboard preset |
 | tmux | Windows and panes, copy mode | The prefix and every explicit bind in `tmux/.tmux.conf` |
 | Ghostty | Close a terminal surface | The explicit keybind in `ghostty/.config/ghostty/config` |

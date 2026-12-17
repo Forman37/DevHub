@@ -2,6 +2,8 @@
 
 DevHub is a local reference for the shortcuts and commands used in your development workflows. The top tabs guide you through coding with Codex, reviewing AI edits, testing and debugging, and iterating on Flutter. Use **Commit & Push** to create a local commit, review its files, and push from LazyGit. Under **All workflows**, open a tool reference to see its actions, keys, and the modes or views where they apply.
 
+**AI Coding** covers the Codex App Server inside Neovim and the side-by-side Zellij workflow. Open **All workflows → Codex in Neovim** for server commands, composer keys, model and history controls, and workspace approvals.
+
 ## Run locally
 
 Use Node.js 22.15 or later in the 22 series, Node.js 24, or Node.js 26.
